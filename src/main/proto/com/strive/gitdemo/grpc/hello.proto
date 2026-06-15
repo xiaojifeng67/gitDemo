@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.example.grpc;
+
+option java_package = "com.strive.gitdemo.grpc";
+option java_multiple_files = true;
+option java_outer_classname = "HelloProto";
+
+// 请求消息
+message HelloRequest {
+  string name = 1;
+}
+
+// 响应消息
+message HelloResponse {
+  string greeting = 1;
+}
+
+// 服务定义
+service GreetingService {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+}
